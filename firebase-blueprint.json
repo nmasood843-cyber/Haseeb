@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "SaveSlot": {
+      "title": "SaveSlot",
+      "description": "Cloud-synced player save slot for The Dark Secret storing level, 3D coordinates, flashlight battery, sanity, inventory, clues, solved puzzles, and moral choice.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "slotName": { "type": "string", "description": "Display name of the save slot" },
+        "levelIndex": { "type": "integer", "description": "Current story level 1..5" },
+        "missionTitle": { "type": "string", "description": "Current active mission title" },
+        "playerX": { "type": "number", "description": "3D world X coordinate" },
+        "playerY": { "type": "number", "description": "3D world Y coordinate" },
+        "playerZ": { "type": "number", "description": "3D world Z coordinate" },
+        "playerYaw": { "type": "number", "description": "Camera yaw in degrees" },
+        "playerPitch": { "type": "number", "description": "Camera pitch in degrees" },
+        "flashlightBattery": { "type": "number", "description": "Battery percentage 0..100" },
+        "sanity": { "type": "number", "description": "Sanity percentage 0..100" },
+        "inventoryItems": { "type": "array", "description": "Collected item IDs" },
+        "discoveredNotes": { "type": "array", "description": "Collected lore note IDs" },
+        "solvedPuzzles": { "type": "array", "description": "Completed puzzle IDs" },
+        "unlockedDoors": { "type": "array", "description": "Unlocked door IDs" },
+        "moralChoice": {
+          "type": "string",
+          "enum": ["UNDECIDED", "SEAL_ENTITY", "ESCAPE_ALONE", "EXPOSE_TRUTH"]
+        },
+        "playTimeSeconds": { "type": "integer", "description": "Elapsed play time in seconds" },
+        "deathsCount": { "type": "integer", "description": "Number of times caught by the shadow entity" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": [
+        "userId", "slotName", "levelIndex", "missionTitle",
+        "playerX", "playerY", "playerZ", "playerYaw", "playerPitch",
+        "flashlightBattery", "sanity", "inventoryItems", "discoveredNotes",
+        "solvedPuzzles", "unlockedDoors", "moralChoice",
+        "playTimeSeconds", "deathsCount", "createdAt", "updatedAt"
+      ]
+    },
+    "UnlockedEnding": {
+      "title": "UnlockedEnding",
+      "description": "Records an ending unlocked by the player along with completion metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "endingType": {
+          "type": "string",
+          "enum": ["TRUTH_SEEKER", "RITUAL_SEALER", "SOLE_SURVIVOR"]
+        },
+        "completionSeconds": { "type": "integer", "description": "Time taken to reach ending" },
+        "notesCollected": { "type": "integer", "description": "Number of secret documents collected" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp" }
+      },
+      "required": ["userId", "endingType", "completionSeconds", "notesCollected", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/saveSlots/{slotId}": {
+      "schema": { "$ref": "#/entities/SaveSlot" },
+      "description": "User-scoped cloud save slots for game progress."
+    },
+    "/users/{userId}/endings/{endingId}": {
+      "schema": { "$ref": "#/entities/UnlockedEnding" },
+      "description": "User-scoped unlocked story endings."
+    }
+  }
+}

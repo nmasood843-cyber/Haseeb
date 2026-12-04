@@ -1,0 +1,6 @@
+{
+  "name": "The Dark Secret",
+  "description": "A 3D first-person horror mystery game set inside an abandoned midnight mansion with five story missions, puzzles, dynamic flashlight, shadow stalker, and multiple endings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
